@@ -1,0 +1,98 @@
+﻿<Window x:Class="MAK_MEPF_Calculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MAK MEPF Calculator"
+        Height="720" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#ECEFF1">
+
+    <Window.Resources>
+        <!--  Modern Rounded Button Style -->
+        <Style x:Key="RoundedButton" TargetType="Button">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Width" Value="300"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#1976D2"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="0,10,0,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="8"
+                                Background="{TemplateBinding Background}"
+                                Padding="10,5"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <!-- Hover -->
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1565C0"/>
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect BlurRadius="10" Opacity="0.3" ShadowDepth="2"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+                <!-- Pressed -->
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#0D47A1"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="10" BorderBrush="#CFD8DC" BorderThickness="1" Background="White" Margin="20" Padding="20">
+        <Grid>
+            <!-- Header -->
+            <StackPanel VerticalAlignment="Top" Margin="0,15,0,0">
+                <TextBlock Text="MAK MEPF CALCULATOR"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="#0D47A1"
+                           HorizontalAlignment="Left"/>
+            </StackPanel>
+
+            <!-- Button Panel -->
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="320">
+
+                <Button Content="CCTV"
+                        Style="{StaticResource RoundedButton}"
+                        Click="Cctv_Click"/>
+
+                <Button Content="ELECTRICAL"
+                        Style="{StaticResource RoundedButton}" 
+                        Click="btnElectrical_Click"/>
+
+                <Button Content="FIRE FIGHTING"
+                        Style="{StaticResource RoundedButton}" 
+                        Click="btnFire_Click"/>
+
+                <Button Content="HVAC"
+                        Style="{StaticResource RoundedButton}" 
+                        Click="btnHVAC_Click"/>
+
+                <Button Content="PHE"
+                        Style="{StaticResource RoundedButton}"
+                        Click="btnPHE_Click"/>
+                <!-- Added Click event -->
+            </StackPanel>
+
+            <!-- Footer -->
+            <StackPanel VerticalAlignment="Bottom" Margin="0,0,0,10">
+                <Separator Margin="60,0,60,10" Background="#CFD8DC" Height="1"/>
+                <TextBlock Text="© 2025 SunFibo Technology Pvt. Ltd."
+                           FontSize="12"
+                           Foreground="#9E9E9E"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

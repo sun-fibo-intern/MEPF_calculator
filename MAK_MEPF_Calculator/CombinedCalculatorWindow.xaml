@@ -1,0 +1,800 @@
+﻿<Window x:Class="MAK_MEPF_Calculator.Views.CombinedCalculatorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Storage | UPS | Battery Calculator - MAK MEPF Calculator" 
+        Height="780" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="SingleBorderWindow"
+        ResizeMode="CanResizeWithGrip"
+        Background="#F5F7FA">
+
+    <Window.Resources>
+        <!-- Modern Color Palette -->
+        <SolidColorBrush x:Key="PrimaryColor" Color="#2196F3"/>
+        <SolidColorBrush x:Key="PrimaryDarkColor" Color="#1976D2"/>
+        <SolidColorBrush x:Key="PrimaryLightColor" Color="#BBDEFB"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#FF9800"/>
+        <SolidColorBrush x:Key="AccentDarkColor" Color="#F57C00"/>
+        <SolidColorBrush x:Key="SuccessColor" Color="#4CAF50"/>
+        <SolidColorBrush x:Key="WarningColor" Color="#FFC107"/>
+        <SolidColorBrush x:Key="DangerColor" Color="#F44336"/>
+        <SolidColorBrush x:Key="GrayLightColor" Color="#ECEFF1"/>
+        <SolidColorBrush x:Key="GrayDarkColor" Color="#607D8B"/>
+        <SolidColorBrush x:Key="TextDarkColor" Color="#263238"/>
+        <SolidColorBrush x:Key="TextLightColor" Color="#546E7A"/>
+
+        <!-- Header Styles -->
+        <Style x:Key="MainHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDarkColor}"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDarkColor}"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+
+        <Style x:Key="GroupBoxHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryDarkColor}"/>
+        </Style>
+
+        <!-- Label and Input Styles -->
+        <Style x:Key="InputLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDarkColor}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+        </Style>
+
+        <Style x:Key="InputTextBoxStyle" TargetType="TextBox">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#BDC3C7"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource PrimaryColor}"/>
+                </Trigger>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource PrimaryColor}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Button Styles -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter x:Name="contentPresenter"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource PrimaryDarkColor}"/>
+                                <Setter Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="8" Opacity="0.2" ShadowDepth="2"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1565C0"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Background" Value="#E0E0E0"/>
+                                <Setter Property="Foreground" Value="#9E9E9E"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="AccentButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="{StaticResource AccentColor}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource AccentDarkColor}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SuccessButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="{StaticResource SuccessColor}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#388E3C"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Tab Control Style -->
+        <Style x:Key="ModernTabControlStyle" TargetType="TabControl">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{StaticResource GrayLightColor}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+        </Style>
+
+        <Style x:Key="ModernTabItemStyle" TargetType="TabItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextLightColor}"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Grid x:Name="Root">
+                            <Border x:Name="Border"
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="0,0,0,2"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter x:Name="ContentSite"
+                                                  VerticalAlignment="Center"
+                                                  HorizontalAlignment="Center"
+                                                  ContentSource="Header"/>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource PrimaryColor}"/>
+                                <Setter TargetName="ContentSite" Property="TextBlock.Foreground" Value="{StaticResource PrimaryColor}"/>
+                                <Setter TargetName="ContentSite" Property="TextBlock.FontWeight" Value="Bold"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ContentSite" Property="TextBlock.Foreground" Value="{StaticResource PrimaryColor}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- GroupBox Style -->
+        <Style x:Key="ModernGroupBoxStyle" TargetType="GroupBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource GrayLightColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GroupBox">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0"
+                                    Background="{StaticResource PrimaryLightColor}"
+                                    BorderBrush="{StaticResource PrimaryColor}"
+                                    BorderThickness="0,0,0,2"
+                                    CornerRadius="3,3,0,0"
+                                    Padding="10,8">
+                                <ContentPresenter ContentSource="Header"
+                                                  HorizontalAlignment="Left"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+
+                            <Border Grid.Row="1"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="0,0,3,3"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter/>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Result Display Styles -->
+        <Style x:Key="ResultValueStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="5,0,0,0"/>
+        </Style>
+
+        <Style x:Key="SuccessResultStyle" TargetType="TextBlock" BasedOn="{StaticResource ResultValueStyle}">
+            <Setter Property="Foreground" Value="{StaticResource SuccessColor}"/>
+        </Style>
+
+        <Style x:Key="WarningResultStyle" TargetType="TextBlock" BasedOn="{StaticResource ResultValueStyle}">
+            <Setter Property="Foreground" Value="{StaticResource WarningColor}"/>
+        </Style>
+
+        <Style x:Key="DangerResultStyle" TargetType="TextBlock" BasedOn="{StaticResource ResultValueStyle}">
+            <Setter Property="Foreground" Value="{StaticResource DangerColor}"/>
+        </Style>
+
+        <Style x:Key="InfoResultStyle" TargetType="TextBlock" BasedOn="{StaticResource ResultValueStyle}">
+            <Setter Property="Foreground" Value="{StaticResource PrimaryColor}"/>
+        </Style>
+
+        <!-- ReadOnly TextBox Style -->
+        <Style x:Key="ResultTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource InputTextBoxStyle}">
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="Background" Value="#F8F9FA"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDarkColor}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- TOP HEADER -->
+        <Border Grid.Row="0" Background="White" Padding="20,15" BorderBrush="{StaticResource GrayLightColor}" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Logo/Title Section -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Rectangle Width="40" Height="40" Fill="{StaticResource PrimaryColor}" RadiusX="8" RadiusY="8"/>
+                    <StackPanel Margin="12,0,0,0">
+                        <TextBlock Text="STORAGE | UPS | BATTERY CALCULATOR" 
+                                   Style="{StaticResource MainHeaderStyle}" 
+                                   Foreground="{StaticResource PrimaryColor}"/>
+                        <TextBlock Text="CCTV Storage • UPS Sizing • Battery Backup" 
+                                   Foreground="{StaticResource TextLightColor}" 
+                                   FontSize="12" 
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Page Title -->
+                <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Text="MAK MEPF Calculator" 
+                               Foreground="{StaticResource GrayDarkColor}" 
+                               FontSize="14" 
+                               FontWeight="SemiBold"/>
+                    <TextBlock Text="Professional Security System Design" 
+                               Foreground="{StaticResource TextLightColor}" 
+                               FontSize="11" 
+                               Margin="0,2,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- MAIN CONTENT AREA -->
+        <TabControl Grid.Row="1" Margin="20,15" Style="{StaticResource ModernTabControlStyle}">
+
+            <!-- TAB 1: STORAGE CALCULATIONS -->
+            <TabItem Header="STORAGE CALCULATIONS" Style="{StaticResource ModernTabItemStyle}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="5">
+                    <StackPanel Margin="0,10">
+
+                        <!-- STORAGE CALCULATION PARAMETERS -->
+                        <GroupBox Header="Storage Calculation Parameters" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid Margin="0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="20"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Row 1 -->
+                                <StackPanel Grid.Row="0" Grid.Column="0">
+                                    <TextBlock Text="Bit Rate (Kbps)" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtBitRate" Text="2048" Style="{StaticResource InputTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="2">
+                                    <TextBlock Text="Quantity" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtQuantity" Text="113" Style="{StaticResource InputTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="4">
+                                    <TextBlock Text="Bandwidth / Camera (Mbps)" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtPerCamera" Text="2" Style="{StaticResource InputTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <!-- Row 2 -->
+                                <StackPanel Grid.Row="2" Grid.Column="0">
+                                    <TextBlock Text="1 Camera / 30 Days (TB)" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtSingleCamStorage" Text="0.63" Style="{StaticResource InputTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <Button Grid.Row="2" Grid.Column="4"
+                                        Content="Calculate Storage" 
+                                        x:Name="btnCalculateStorage"
+                                        Style="{StaticResource AccentButtonStyle}"
+                                        Width="140"
+                                        HorizontalAlignment="Left"
+                                        Click="CalculateStorage_Click"/>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- STORAGE CALCULATION RESULTS -->
+                        <GroupBox Header="Storage Calculation Results" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid Margin="0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Grid.Column="0">
+                                    <TextBlock Text="Total Bandwidth (Mbps)" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtTotalBandwidth" Style="{StaticResource ResultTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="2">
+                                    <TextBlock Text="With 10% Buffer (Mbps)" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtTotalBandwidthBuffer" Style="{StaticResource ResultTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="4">
+                                    <TextBlock Text="Total Storage (TB)" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtTotalStorage" Style="{StaticResource ResultTextBoxStyle}" Width="120" HorizontalAlignment="Left" Foreground="{StaticResource PrimaryColor}" FontWeight="Bold"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Grid.Column="0">
+                                    <TextBlock Text="HDD Required (10TB units)" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtHddRequired" Style="{StaticResource ResultTextBoxStyle}" Width="120" HorizontalAlignment="Left" Foreground="{StaticResource SuccessColor}" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- STORAGE SYSTEM SUMMARY -->
+                        <GroupBox Header="Storage System Summary" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Grid.Column="0">
+                                    <TextBlock Text="Total Cameras" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock x:Name="txtTotalCamerasResult" Text="113" Style="{StaticResource InfoResultStyle}" FontSize="18"/>
+                                    <TextBlock Text="Units" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="1">
+                                    <TextBlock Text="Storage Required" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock x:Name="txtStorageRequiredResult" Text="0.0" Style="{StaticResource WarningResultStyle}" FontSize="18"/>
+                                    <TextBlock Text="TB" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="2">
+                                    <TextBlock Text="HDD Units Needed" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock x:Name="txtHDDUnitsResult" Text="0" Style="{StaticResource SuccessResultStyle}" FontSize="18"/>
+                                    <TextBlock Text="10TB Drives" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 2: UPS CALCULATIONS -->
+            <TabItem Header="UPS CALCULATIONS" Style="{StaticResource ModernTabItemStyle}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="5">
+                    <StackPanel Margin="0,10">
+
+                        <!-- UPS LOAD CALCULATION -->
+                        <GroupBox Header="UPS Load Calculation" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid Margin="0,10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Table Header -->
+                                <Border Grid.Row="0" Background="{StaticResource PrimaryLightColor}" Padding="10,8" CornerRadius="3">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="60"/>
+                                            <ColumnDefinition Width="240"/>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="90"/>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="150"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Text="SR.NO" FontWeight="Bold" Foreground="{StaticResource PrimaryDarkColor}"/>
+                                        <TextBlock Text="DESCRIPTION" Grid.Column="1" FontWeight="Bold" Foreground="{StaticResource PrimaryDarkColor}"/>
+                                        <TextBlock Text="QTY" Grid.Column="2" FontWeight="Bold" Foreground="{StaticResource PrimaryDarkColor}"/>
+                                        <TextBlock Text="UNIT" Grid.Column="3" FontWeight="Bold" Foreground="{StaticResource PrimaryDarkColor}"/>
+                                        <TextBlock Text="UNIT LOAD (W)" Grid.Column="4" FontWeight="Bold" Foreground="{StaticResource PrimaryDarkColor}"/>
+                                        <TextBlock Text="CONNECTED LOAD (KW)" Grid.Column="5" FontWeight="Bold" Foreground="{StaticResource PrimaryDarkColor}"/>
+                                    </Grid>
+                                </Border>
+
+                                <!-- CCTV Row -->
+                                <Grid Grid.Row="2" Margin="0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="240"/>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="150"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="1" VerticalAlignment="Center"/>
+                                    <TextBlock Text="CCTV" Grid.Column="1" VerticalAlignment="Center" Foreground="{StaticResource PrimaryDarkColor}"/>
+                                    <TextBox x:Name="txtCCTVQty" Grid.Column="2" Width="80" Text="253" Style="{StaticResource InputTextBoxStyle}"/>
+                                    <TextBlock Text="Nos." Grid.Column="3" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="txtCCTVUnitLoad" Grid.Column="4" Width="120" Text="6" Style="{StaticResource InputTextBoxStyle}"/>
+                                    <TextBox x:Name="txtCCTVConnected" Grid.Column="5" Width="140" Style="{StaticResource ResultTextBoxStyle}"/>
+                                </Grid>
+
+                                <!-- NVR Row -->
+                                <Grid Grid.Row="4" Margin="0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="240"/>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="150"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="2" VerticalAlignment="Center"/>
+                                    <TextBlock Text="NVR" Grid.Column="1" VerticalAlignment="Center" Foreground="{StaticResource PrimaryDarkColor}"/>
+                                    <TextBox x:Name="txtNVRQty" Grid.Column="2" Width="80" Text="5" Style="{StaticResource InputTextBoxStyle}"/>
+                                    <TextBlock Text="Nos." Grid.Column="3" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="txtNVRUnitLoad" Grid.Column="4" Width="120" Text="40" Style="{StaticResource InputTextBoxStyle}"/>
+                                    <TextBox x:Name="txtNVRConnected" Grid.Column="5" Width="140" Style="{StaticResource ResultTextBoxStyle}"/>
+                                </Grid>
+
+                                <!-- Total Load Row -->
+                                <Grid Grid.Row="6" Margin="0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="240"/>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="150"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="Total Load (KW)" Grid.Column="4" VerticalAlignment="Center" FontWeight="Bold"/>
+                                    <TextBox x:Name="txtTotalKW" Grid.Column="5" Width="140" Style="{StaticResource ResultTextBoxStyle}" Foreground="{StaticResource DangerColor}" FontWeight="Bold"/>
+                                </Grid>
+
+                                <!-- Parameters -->
+                                <Grid Grid.Row="8" Margin="0,15">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="15"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="15"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Power Factor (PF)" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox x:Name="txtPF" Text="0.8" Style="{StaticResource InputTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Load Factor" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox x:Name="txtLoadFactor" Text="0.8" Style="{StaticResource InputTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+
+                                    <Button Grid.Column="4"
+                                            Content="Calculate UPS" 
+                                            x:Name="btnCalculateUPS"
+                                            Style="{StaticResource AccentButtonStyle}"
+                                            Width="140"
+                                            HorizontalAlignment="Left"
+                                            Click="CalculateUPS_Click"/>
+                                </Grid>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- UPS SYSTEM SUMMARY -->
+                        <GroupBox Header="UPS System Summary" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Grid.Column="0">
+                                    <TextBlock Text="Total Connected Load" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock x:Name="txtTotalLoadResult" Text="0.0" Style="{StaticResource WarningResultStyle}" FontSize="18"/>
+                                    <TextBlock Text="KW" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="1">
+                                    <TextBlock Text="Effective Load" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock x:Name="txtEffectiveLoadResult" Text="0.0" Style="{StaticResource DangerResultStyle}" FontSize="18"/>
+                                    <TextBlock Text="KW" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="2">
+                                    <TextBlock Text="UPS Capacity Required" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock x:Name="txtUPSCapacityResult" Text="0.0" Style="{StaticResource SuccessResultStyle}" FontSize="18"/>
+                                    <TextBlock Text="KVA" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+
+                                <!-- UPS Result Text -->
+                                <TextBlock x:Name="txtUPSResult" Grid.Row="2" Grid.ColumnSpan="3"
+                                           Text="Recommended UPS result will appear here."
+                                           HorizontalAlignment="Center" 
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryColor}" 
+                                           Margin="6" Padding="8"
+                                           TextAlignment="Center"/>
+                            </Grid>
+                        </GroupBox>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 3: BATTERY CALCULATIONS -->
+            <TabItem Header="BATTERY CALCULATIONS" Style="{StaticResource ModernTabItemStyle}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="5">
+                    <StackPanel Margin="0,10">
+
+                        <!-- BATTERY CALCULATION PARAMETERS -->
+                        <GroupBox Header="Battery Calculation Parameters" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid Margin="0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="20"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Row 1 -->
+                                <StackPanel Grid.Row="0" Grid.Column="0">
+                                    <TextBlock Text="Total Load (KVA)" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtBatteryLoad" Text="0.5" Style="{StaticResource InputTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="2">
+                                    <TextBlock Text="Battery Input Voltage (V)" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtBatteryVolt" Text="12" Style="{StaticResource InputTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="4">
+                                    <TextBlock Text="Power Factor" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtBatteryPF" Text="0.8" Style="{StaticResource InputTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <!-- Row 2 -->
+                                <StackPanel Grid.Row="2" Grid.Column="0">
+                                    <TextBlock Text="No of Batteries" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtBatteryCount" Text="1" Style="{StaticResource InputTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Grid.Column="2">
+                                    <TextBlock Text="Backup Time (Hours)" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtBatteryBackup" Text="1" Style="{StaticResource InputTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Grid.Column="4">
+                                    <TextBlock Text="Efficiency" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtBatteryEff" Text="0.9" Style="{StaticResource InputTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <!-- Row 3 -->
+                                <StackPanel Grid.Row="4" Grid.Column="0">
+                                    <TextBlock Text="Discharge Factor" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtDischarge" Text="0.2" Style="{StaticResource InputTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <Button Grid.Row="4" Grid.Column="4"
+                                        Content="Calculate Battery" 
+                                        x:Name="btnCalculateBattery"
+                                        Style="{StaticResource AccentButtonStyle}"
+                                        Width="140"
+                                        HorizontalAlignment="Left"
+                                        Click="CalculateBattery_Click"/>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- BATTERY CALCULATION RESULTS -->
+                        <GroupBox Header="Battery Calculation Results" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid Margin="0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Grid.Column="0">
+                                    <TextBlock Text="Battery Current (A)" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtBatteryCurrent" Style="{StaticResource ResultTextBoxStyle}" Width="120" HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="2">
+                                    <TextBlock Text="Required Capacity (AH)" Style="{StaticResource InputLabelStyle}"/>
+                                    <TextBox x:Name="txtBatteryResult" Style="{StaticResource ResultTextBoxStyle}" Width="120" HorizontalAlignment="Left" Foreground="{StaticResource PrimaryColor}" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- BATTERY SYSTEM SUMMARY -->
+                        <GroupBox Header="Battery System Summary" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Grid.Column="0">
+                                    <TextBlock Text="Battery Configuration" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock x:Name="txtBatteryConfigResult" Text="12V Single" Style="{StaticResource InfoResultStyle}" FontSize="18"/>
+                                    <TextBlock Text="Voltage" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="1">
+                                    <TextBlock Text="Required Capacity" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock x:Name="txtRequiredCapacityResult" Text="0.0" Style="{StaticResource WarningResultStyle}" FontSize="18"/>
+                                    <TextBlock Text="AH" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="2">
+                                    <TextBlock Text="Total Battery Backup" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock x:Name="txtTotalBackupResult" Text="0.0" Style="{StaticResource SuccessResultStyle}" FontSize="18"/>
+                                    <TextBlock Text="Hours" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+
+                                <!-- Battery Note Text -->
+                                <TextBlock x:Name="txtBatteryNote" Grid.Row="4" Grid.ColumnSpan="3"
+                                           Text="Battery calculation notes will appear here."
+                                           HorizontalAlignment="Center" 
+                                           Foreground="{StaticResource PrimaryColor}"
+                                           FontWeight="SemiBold" 
+                                           Margin="10,8,10,0" 
+                                           Padding="8"
+                                           TextAlignment="Center"/>
+                            </Grid>
+                        </GroupBox>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+        </TabControl>
+
+        <!-- ACTION BUTTONS BAR AT BOTTOM -->
+        <Border Grid.Row="2" Background="White" Padding="20,15" BorderBrush="{StaticResource GrayLightColor}" BorderThickness="1,0,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Side: Back Button -->
+                <Button Grid.Column="0" 
+                        Content="← Back to Main" 
+                        x:Name="btnBackToMain"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        HorizontalAlignment="Left"
+                        Width="140"
+                        Click="Back_Click"/>
+
+                <!-- Right Side: Actions -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Export All" 
+                            x:Name="btnExportAll"
+                            Style="{StaticResource SuccessButtonStyle}"
+                            Margin="0,0,10,0"
+                            Width="150"
+                            Click="ExportAll_Click"/>
+                    <Button Content="Calculate All" 
+                            x:Name="btnCalculateAll"
+                            Style="{StaticResource AccentButtonStyle}"
+                            Width="140"
+                            Click="CalculateAll_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

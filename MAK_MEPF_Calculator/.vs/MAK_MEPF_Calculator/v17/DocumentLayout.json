@@ -1,0 +1,153 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\CombinedCalculatorWindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CombinedCalculatorWindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\CombinedCalculatorWindow.xaml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CombinedCalculatorWindow.xaml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\Helpers\\ExcelTemplateBuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Helpers\\ExcelTemplateBuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\PheCalculation.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:PheCalculation.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\HvacCalculation.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:HvacCalculation.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\FireFighting.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:FireFighting.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\ElectricalCalculationWindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:ElectricalCalculationWindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:MAK_MEPF_Calculator.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ExcelTemplateBuilder.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\Helpers\\ExcelTemplateBuilder.cs",
+              "RelativeDocumentMoniker": "Helpers\\ExcelTemplateBuilder.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\Helpers\\ExcelTemplateBuilder.cs",
+              "RelativeToolTip": "Helpers\\ExcelTemplateBuilder.cs",
+              "ViewState": "AgIAAHQEAAAAAAAAAAAwwJ8EAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-24T11:21:48.265Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "FireFighting.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\FireFighting.xaml.cs",
+              "RelativeDocumentMoniker": "FireFighting.xaml.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\FireFighting.xaml.cs",
+              "RelativeToolTip": "FireFighting.xaml.cs",
+              "ViewState": "AgIAAHICAAAAAAAAAAAuwIMCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-24T08:47:32.745Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CombinedCalculatorWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\CombinedCalculatorWindow.xaml.cs",
+              "RelativeDocumentMoniker": "CombinedCalculatorWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\CombinedCalculatorWindow.xaml.cs",
+              "RelativeToolTip": "CombinedCalculatorWindow.xaml.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAABwCAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T07:38:27.445Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ElectricalCalculationWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\ElectricalCalculationWindow.xaml.cs",
+              "RelativeDocumentMoniker": "ElectricalCalculationWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\ElectricalCalculationWindow.xaml.cs",
+              "RelativeToolTip": "ElectricalCalculationWindow.xaml.cs",
+              "ViewState": "AgIAAIICAAAAAAAAAAAYwI0CAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T10:36:06.546Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CombinedCalculatorWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\CombinedCalculatorWindow.xaml",
+              "RelativeDocumentMoniker": "CombinedCalculatorWindow.xaml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\CombinedCalculatorWindow.xaml",
+              "RelativeToolTip": "CombinedCalculatorWindow.xaml",
+              "ViewState": "AgIAAAMDAAAAAAAAAAAwwBgDAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-12-23T07:37:11.483Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "HvacCalculation.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\HvacCalculation.xaml.cs",
+              "RelativeDocumentMoniker": "HvacCalculation.xaml.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\HvacCalculation.xaml.cs",
+              "RelativeToolTip": "HvacCalculation.xaml.cs",
+              "ViewState": "AgIAAPwBAAAAAAAAAAAuwBECAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-24T09:55:40.319Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PheCalculation.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\PheCalculation.xaml.cs",
+              "RelativeDocumentMoniker": "PheCalculation.xaml.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\PheCalculation.xaml.cs",
+              "RelativeToolTip": "PheCalculation.xaml.cs",
+              "ViewState": "AgIAAMoCAAAAAAAAAAAuwNwCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-24T10:52:19.691Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MAK_MEPF_Calculator.csproj",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator.csproj",
+              "RelativeDocumentMoniker": "MAK_MEPF_Calculator.csproj",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\MAK_MEPF_Calculator(UI) (2)\\MAK_MEPF_Calculator(UI) (1)\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator\\MAK_MEPF_Calculator.csproj",
+              "RelativeToolTip": "MAK_MEPF_Calculator.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-12-23T07:39:14.745Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

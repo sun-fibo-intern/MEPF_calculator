@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup />
+  <ItemGroup>
+    <Compile Update="ElectricalCalculationWindow.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="FireFighting.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="HvacCalculation.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="PheCalculation.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="CombinedCalculatorWindow.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

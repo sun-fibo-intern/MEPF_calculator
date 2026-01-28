@@ -1,0 +1,978 @@
+﻿<Window x:Class="MAK_MEPF_Calculator.Views.PheCalculation"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="PHE Calculations - MAK MEPF Calculator" 
+        Height="750" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="SingleBorderWindow"
+        ResizeMode="CanResizeWithGrip"
+        Background="#F5F7FA">
+
+    <Window.Resources>
+        <!-- Modern Color Palette -->
+        <SolidColorBrush x:Key="PrimaryColor" Color="#2196F3"/>
+        <SolidColorBrush x:Key="PrimaryDarkColor" Color="#1976D2"/>
+        <SolidColorBrush x:Key="PrimaryLightColor" Color="#BBDEFB"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#FF9800"/>
+        <SolidColorBrush x:Key="AccentDarkColor" Color="#F57C00"/>
+        <SolidColorBrush x:Key="SuccessColor" Color="#4CAF50"/>
+        <SolidColorBrush x:Key="WarningColor" Color="#FFC107"/>
+        <SolidColorBrush x:Key="DangerColor" Color="#F44336"/>
+        <SolidColorBrush x:Key="GrayLightColor" Color="#ECEFF1"/>
+        <SolidColorBrush x:Key="GrayDarkColor" Color="#607D8B"/>
+        <SolidColorBrush x:Key="TextDarkColor" Color="#263238"/>
+        <SolidColorBrush x:Key="TextLightColor" Color="#546E7A"/>
+
+        <!-- Header Styles -->
+        <Style x:Key="MainHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDarkColor}"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDarkColor}"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+
+        <Style x:Key="GroupBoxHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryDarkColor}"/>
+        </Style>
+
+        <!-- Label and Input Styles -->
+        <Style x:Key="InputLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDarkColor}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+        </Style>
+
+        <Style x:Key="InputTextBoxStyle" TargetType="TextBox">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#BDC3C7"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource PrimaryColor}"/>
+                </Trigger>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource PrimaryColor}"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Button Styles -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter x:Name="contentPresenter"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource PrimaryDarkColor}"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1565C0"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Background" Value="#E0E0E0"/>
+                                <Setter TargetName="contentPresenter" Property="TextBlock.Foreground" Value="#9E9E9E"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="AccentButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="{StaticResource AccentColor}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource AccentDarkColor}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SuccessButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="{StaticResource SuccessColor}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#388E3C"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Tab Control Style -->
+        <Style x:Key="ModernTabControlStyle" TargetType="TabControl">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{StaticResource GrayLightColor}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+        </Style>
+
+        <Style x:Key="ModernTabItemStyle" TargetType="TabItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextLightColor}"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Grid x:Name="Root">
+                            <Border x:Name="Border"
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="0,0,0,2"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter x:Name="ContentSite"
+                                                  VerticalAlignment="Center"
+                                                  HorizontalAlignment="Center"
+                                                  ContentSource="Header"/>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource PrimaryColor}"/>
+                                <Setter TargetName="ContentSite" Property="TextBlock.Foreground" Value="{StaticResource PrimaryColor}"/>
+                                <Setter TargetName="ContentSite" Property="TextBlock.FontWeight" Value="Bold"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ContentSite" Property="TextBlock.Foreground" Value="{StaticResource PrimaryColor}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- GroupBox Style -->
+        <Style x:Key="ModernGroupBoxStyle" TargetType="GroupBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource GrayLightColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GroupBox">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0"
+                                    Background="{StaticResource PrimaryLightColor}"
+                                    BorderBrush="{StaticResource PrimaryColor}"
+                                    BorderThickness="0,0,0,2"
+                                    CornerRadius="3,3,0,0"
+                                    Padding="10,8">
+                                <ContentPresenter ContentSource="Header"
+                                                  HorizontalAlignment="Left"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+
+                            <Border Grid.Row="1"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="0,0,3,3"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter/>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Result Display Styles -->
+        <Style x:Key="ResultValueStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="5,0,0,0"/>
+        </Style>
+
+        <Style x:Key="SuccessResultStyle" TargetType="TextBlock" BasedOn="{StaticResource ResultValueStyle}">
+            <Setter Property="Foreground" Value="{StaticResource SuccessColor}"/>
+        </Style>
+
+        <Style x:Key="WarningResultStyle" TargetType="TextBlock" BasedOn="{StaticResource ResultValueStyle}">
+            <Setter Property="Foreground" Value="{StaticResource WarningColor}"/>
+        </Style>
+
+        <Style x:Key="DangerResultStyle" TargetType="TextBlock" BasedOn="{StaticResource ResultValueStyle}">
+            <Setter Property="Foreground" Value="{StaticResource DangerColor}"/>
+        </Style>
+
+        <Style x:Key="InfoResultStyle" TargetType="TextBlock" BasedOn="{StaticResource ResultValueStyle}">
+            <Setter Property="Foreground" Value="{StaticResource PrimaryColor}"/>
+        </Style>
+
+        <!-- DataGrid Styles -->
+        <Style x:Key="ModernDataGridStyle" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource GrayLightColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F9F9F9"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#F0F0F0"/>
+            <Setter Property="VerticalGridLinesBrush" Value="#F0F0F0"/>
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+
+        <Style x:Key="DataGridHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F5F7FA"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDarkColor}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- TOP HEADER -->
+        <Border Grid.Row="0" Background="White" Padding="20,15" BorderBrush="{StaticResource GrayLightColor}" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Logo/Title Section -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Rectangle Width="40" Height="40" Fill="{StaticResource PrimaryColor}" RadiusX="8" RadiusY="8"/>
+                    <StackPanel Margin="12,0,0,0">
+                        <TextBlock Text="PHE CALCULATIONS" 
+                                   Style="{StaticResource MainHeaderStyle}" 
+                                   Foreground="{StaticResource PrimaryColor}"/>
+                        <TextBlock Text="Plumbing • Hygiene • Environment" 
+                                   Foreground="{StaticResource TextLightColor}" 
+                                   FontSize="12" 
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Page Title -->
+                <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Text="MAK MEPF Calculator" 
+                               Foreground="{StaticResource GrayDarkColor}" 
+                               FontSize="14" 
+                               FontWeight="SemiBold"/>
+                    <TextBlock Text="Professional PHE System Design" 
+                               Foreground="{StaticResource TextLightColor}" 
+                               FontSize="11" 
+                               Margin="0,2,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- MAIN CONTENT AREA -->
+        <TabControl Grid.Row="1" Margin="20,15" Style="{StaticResource ModernTabControlStyle}">
+
+            <!-- TAB 1: DOMESTIC & FLUSHING PUMP -->
+            <TabItem Header="DOMESTIC &amp; FLUSHING PUMP" Style="{StaticResource ModernTabItemStyle}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="5">
+                    <StackPanel Margin="0,10">
+
+                        <!-- DOMESTIC PUMP SECTION -->
+                        <GroupBox Header="Domestic Pump (DP) Calculations" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Input Parameters -->
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Input Parameters" Style="{StaticResource SectionHeaderStyle}"/>
+
+                                    <Grid Margin="0,10,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="20"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Flow rate:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding DpFlowRate}" Style="{StaticResource InputTextBoxStyle}"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="2" Text="lpm" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Pipe Diameter:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding DpPipeDiameter}" Style="{StaticResource InputTextBoxStyle}"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="2" Text="mm" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Head:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding DpHead}" Style="{StaticResource InputTextBoxStyle}"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="2" Text="mWC" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                        <TextBlock Grid.Row="6" Grid.Column="0" Text="Pump efficiency:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding DpEfficiency}" Style="{StaticResource InputTextBoxStyle}"/>
+                                        <TextBlock Grid.Row="6" Grid.Column="2" Text="n" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                        <TextBlock Grid.Row="8" Grid.Column="0" Text="Working Pumps:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox Grid.Row="8" Grid.Column="1" Text="{Binding DpWorkingPumps}" Style="{StaticResource InputTextBoxStyle}"/>
+
+                                        <TextBlock Grid.Row="10" Grid.Column="0" Text="Standby Pumps:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox Grid.Row="10" Grid.Column="1" Text="{Binding DpStandbyPumps}" Style="{StaticResource InputTextBoxStyle}"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <!-- Results -->
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Electrical Load Results" Style="{StaticResource SectionHeaderStyle}"/>
+
+                                    <Grid Margin="0,10,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="90"/>
+                                            <ColumnDefinition Width="90"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="15"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Load" FontWeight="Bold" Foreground="{StaticResource TextDarkColor}"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="1" Text="Per Pump" FontWeight="Bold" Foreground="{StaticResource TextDarkColor}"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Total" FontWeight="Bold" Foreground="{StaticResource TextDarkColor}"/>
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="HP:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding DpPumpHP, StringFormat=F1}" Style="{StaticResource InfoResultStyle}"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding DpPumpHP, StringFormat=F1}" Style="{StaticResource SuccessResultStyle}"/>
+
+                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="KW:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding DpPumpKW, StringFormat=F1}" Style="{StaticResource InfoResultStyle}"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="2" Text="{Binding DpPumpKW, StringFormat=F1}" Style="{StaticResource SuccessResultStyle}"/>
+                                    </Grid>
+
+                                    <Button Content="Calculate DP Pump" 
+                                            Command="{Binding CalculateDPCommand}"
+                                            Style="{StaticResource AccentButtonStyle}"
+                                            Margin="0,25,0,0" 
+                                            HorizontalAlignment="Left"/>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- FLUSHING PUMP SECTION -->
+                        <GroupBox Header="Flushing Pump (FP) Calculations" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Input Parameters -->
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Hydraulic Parameters" Style="{StaticResource SectionHeaderStyle}"/>
+
+                                    <Grid Margin="0,10,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Total water demand:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding DpTotalWaterDemand}" Style="{StaticResource InputTextBoxStyle}"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="2" Text="cum" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Pumping Hours:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding DpPumpingHours}" Style="{StaticResource InputTextBoxStyle}"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="2" Text="mins" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Water Velocity:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding DpWaterVelocity}" Style="{StaticResource InputTextBoxStyle}"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="2" Text="m/s" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                        <TextBlock Grid.Row="6" Grid.Column="0" Text="Friction Factor:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding DpFrictionFactor}" Style="{StaticResource InputTextBoxStyle}"/>
+
+                                        <TextBlock Grid.Row="8" Grid.Column="0" Text="Factor of Safety:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox Grid.Row="8" Grid.Column="1" Text="{Binding DpSafetyFactor}" Style="{StaticResource InputTextBoxStyle}"/>
+
+                                        <TextBlock Grid.Row="10" Grid.Column="0" Text="Total Vertical Travel:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox Grid.Row="10" Grid.Column="1" Text="{Binding DpVerticalTravel}" Style="{StaticResource InputTextBoxStyle}"/>
+                                        <TextBlock Grid.Row="10" Grid.Column="2" Text="m" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                        <TextBlock Grid.Row="12" Grid.Column="0" Text="Total Pipe Length:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBox Grid.Row="12" Grid.Column="1" Text="{Binding DpTotalPipeLength}" Style="{StaticResource InputTextBoxStyle}"/>
+                                        <TextBlock Grid.Row="12" Grid.Column="2" Text="m" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <!-- Results -->
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Hydraulic Results" Style="{StaticResource SectionHeaderStyle}"/>
+
+                                    <Grid Margin="0,10,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Flow rate:" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding DpFlowCumSec, StringFormat=F4}" Style="{StaticResource InfoResultStyle}"/>
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Pipe Diameter (m):" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding DpPipeDiameterM, StringFormat=F3}" Style="{StaticResource InfoResultStyle}"/>
+
+                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Pipe Diameter (mm):" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding DpPipeDiameterMM, StringFormat=F1}" Style="{StaticResource InfoResultStyle}"/>
+
+                                        <TextBlock Grid.Row="6" Grid.Column="0" Text="Frictional Head (m):" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding DpFrictionalHead, StringFormat=F2}" Style="{StaticResource WarningResultStyle}"/>
+
+                                        <TextBlock Grid.Row="8" Grid.Column="0" Text="Total Head (m):" Style="{StaticResource InputLabelStyle}"/>
+                                        <TextBlock Grid.Row="8" Grid.Column="1" Text="{Binding DpTotalHead, StringFormat=F2}" Style="{StaticResource DangerResultStyle}"/>
+                                    </Grid>
+
+                                    <Button Content="Calculate FP Pump" 
+                                            Command="{Binding CalculateDPCommand}"
+                                            Style="{StaticResource AccentButtonStyle}"
+                                            Margin="0,25,0,0" 
+                                            HorizontalAlignment="Left"/>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- SUMMARY SECTION -->
+                        <GroupBox Header="Pump System Summary" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Grid.Column="0">
+                                    <TextBlock Text="Pump Configuration" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock FontWeight="SemiBold" Foreground="{StaticResource TextDarkColor}">
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0} Working, {1} Standby">
+                                                <Binding Path="DpWorkingPumps"/>
+                                                <Binding Path="DpStandbyPumps"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="1">
+                                    <TextBlock Text="Total Electrical Load" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock FontWeight="Bold" FontSize="14" Foreground="{StaticResource PrimaryColor}">
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0:F1} KW ({1:F1} HP)">
+                                                <Binding Path="DpPumpKW"/>
+                                                <Binding Path="DpPumpHP"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 2: OWC CALCULATION -->
+            <TabItem Header="OWC MACHINE" Style="{StaticResource ModernTabItemStyle}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="5">
+                    <StackPanel Margin="0,10">
+
+                        <!-- INPUT SECTION -->
+                        <GroupBox Header="Input Parameters" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="Total Biodegradable waste:" Style="{StaticResource InputLabelStyle}" VerticalAlignment="Center"/>
+                                <TextBox Grid.Column="1" Text="{Binding TotalBiodegradableWaste}" Style="{StaticResource InputTextBoxStyle}"/>
+                                <TextBlock Grid.Column="3" Text="kg/day" Style="{StaticResource InputLabelStyle}" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center"/>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- OWC MACHINE TABLE -->
+                        <GroupBox Header="OWC Machine Selection" Style="{StaticResource ModernGroupBoxStyle}">
+                            <DataGrid ItemsSource="{Binding OWCMachines}"
+                                      Style="{StaticResource ModernDataGridStyle}"
+                                      Height="320">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Sr.No" Binding="{Binding SrNo}" Width="60" HeaderStyle="{StaticResource DataGridHeaderStyle}"/>
+                                    <DataGridTextColumn Header="Model" Binding="{Binding Model}" Width="120" HeaderStyle="{StaticResource DataGridHeaderStyle}"/>
+                                    <DataGridTextColumn Header="Batch Capacity (kg)" Binding="{Binding BatchCapacity}" Width="110" HeaderStyle="{StaticResource DataGridHeaderStyle}"/>
+                                    <DataGridTextColumn Header="Batches/Day" Binding="{Binding BatchesPerDay}" Width="90" HeaderStyle="{StaticResource DataGridHeaderStyle}"/>
+                                    <DataGridTextColumn Header="Daily Capacity (kg)" Binding="{Binding DailyCapacity}" Width="110" HeaderStyle="{StaticResource DataGridHeaderStyle}"/>
+                                    <DataGridTextColumn Header="Units" Binding="{Binding UnitsConsumed}" Width="70" HeaderStyle="{StaticResource DataGridHeaderStyle}"/>
+                                    <DataGridTextColumn Header="HP" Binding="{Binding HP}" Width="70" HeaderStyle="{StaticResource DataGridHeaderStyle}"/>
+                                    <DataGridTextColumn Header="kW" Binding="{Binding KW, StringFormat=F2}" Width="80" HeaderStyle="{StaticResource DataGridHeaderStyle}"/>
+                                    <DataGridTextColumn Header="Area (Sq. Ft)" Binding="{Binding AreaSqFt}" Width="90" HeaderStyle="{StaticResource DataGridHeaderStyle}"/>
+                                    <DataGridTextColumn Header="Area (Sq. M)" Binding="{Binding AreaSqM, StringFormat=F0}" Width="90" HeaderStyle="{StaticResource DataGridHeaderStyle}"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </GroupBox>
+
+                        <!-- SYSTEM DETAILS -->
+                        <GroupBox Header="System Specifications" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Grid.Column="0">
+                                    <TextBlock Text="Waste Treated" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock Text="{Binding TotalBiodegradableWaste}" Style="{StaticResource SuccessResultStyle}" FontSize="16"/>
+                                    <TextBlock Text="kg/day" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="1">
+                                    <TextBlock Text="Area Required" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock Text="44" Style="{StaticResource InfoResultStyle}" FontSize="16"/>
+                                    <TextBlock Text="Sq. Meters" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="2">
+                                    <TextBlock Text="Power Required" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock Text="16" Style="{StaticResource WarningResultStyle}" FontSize="16"/>
+                                    <TextBlock Text="HP" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 3: RAIN WATER HARVESTING -->
+            <TabItem Header="RAIN WATER" Style="{StaticResource ModernTabItemStyle}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="5">
+                    <StackPanel Margin="0,10">
+
+                        <!-- INPUT PARAMETERS -->
+                        <GroupBox Header="Rainwater Harvesting Parameters" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Terrace Area:" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding TerraceArea}" Style="{StaticResource InputTextBoxStyle}"/>
+                                <TextBlock Grid.Row="0" Grid.Column="2" Text="Sq. Meters" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Daily Avg. Rainfall:" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding AvgRainfall}" Style="{StaticResource InputTextBoxStyle}"/>
+                                <TextBlock Grid.Row="2" Grid.Column="2" Text="mm/day" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="Runoff Coefficient:" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding RunoffCoefficient}" Style="{StaticResource InputTextBoxStyle}"/>
+                                <TextBlock Grid.Row="4" Grid.Column="2" Text="" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                <TextBlock Grid.Row="6" Grid.Column="0" Text="Storage Days:" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding StorageDays}" Style="{StaticResource InputTextBoxStyle}"/>
+                                <TextBlock Grid.Row="6" Grid.Column="2" Text="days" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                <Button Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="3"
+                                        Content="Calculate Rainwater Harvesting" 
+                                        Command="{Binding CalculateRainWaterCommand}"
+                                        Style="{StaticResource AccentButtonStyle}"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,10,0,0"/>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- RESULTS -->
+                        <GroupBox Header="Rainwater Harvesting Results" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Rainwater Available:" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding RainWaterAvailable, StringFormat=F2}" Style="{StaticResource InfoResultStyle}"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="2-Day Water Storage:" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding RainWaterStorage, StringFormat=F2}" Style="{StaticResource InfoResultStyle}"/>
+
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="Proposed Tank Size:" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding ProposedTankSize, StringFormat=F0}" Style="{StaticResource SuccessResultStyle}"/>
+
+                                <TextBlock Grid.Row="6" Grid.Column="0" Text="Recommended Tank:" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding ProposedTankSize, StringFormat='{} {0:F0} m³'}" Style="{StaticResource DangerResultStyle}" FontSize="14"/>
+                            </Grid>
+                        </GroupBox>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 4: WATER DEMAND CALCULATION -->
+            <TabItem Header="WATER DEMAND" Style="{StaticResource ModernTabItemStyle}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="5">
+                    <StackPanel Margin="0,10">
+
+                        <!-- RESIDENTIAL WATER DEMAND -->
+                        <GroupBox Header="Residential Water Demand" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <!-- A-WING Header -->
+                                    <RowDefinition Height="Auto"/>
+
+                                    <!-- A-WING Domestic -->
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+
+                                    <!-- A-WING Flushing -->
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+
+                                    <!-- A-WING Sub Total -->
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="20"/>
+
+                                    <!-- B-WING Header -->
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+
+                                    <!-- B-WING Domestic -->
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+
+                                    <!-- B-WING Flushing -->
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+
+                                    <!-- B-WING Sub Total -->
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="20"/>
+
+                                    <!-- TOTALS Header -->
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+
+                                    <!-- Total Domestic -->
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+
+                                    <!-- Total Flushing -->
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+
+                                    <!-- Irrigation/Landscaping -->
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+
+                                    <!-- Swimming Pool -->
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+
+                                    <!-- STP Capacity -->
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+
+                                    <!-- Treated Water -->
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="15"/>
+
+                                    <!-- Total Water Demand -->
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- A-WING Header -->
+                                <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" Background="{StaticResource PrimaryLightColor}" Padding="10,5" CornerRadius="3">
+                                    <TextBlock Text="A-WING" FontWeight="Bold" Foreground="{StaticResource PrimaryColor}"/>
+                                </Border>
+
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="Domestic" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBox Grid.Row="1" Grid.Column="2" Text="{Binding ADomestic}" Style="{StaticResource InputTextBoxStyle}"/>
+                                <TextBlock Grid.Row="1" Grid.Column="3" Text="m³/day" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="1" Text="Flushing" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBox Grid.Row="3" Grid.Column="2" Text="{Binding AFlushing}" Style="{StaticResource InputTextBoxStyle}"/>
+                                <TextBlock Grid.Row="3" Grid.Column="3" Text="m³/day" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                <TextBlock Grid.Row="5" Grid.Column="1" Text="Sub Total" FontWeight="SemiBold" Foreground="{StaticResource TextDarkColor}"/>
+                                <TextBlock Grid.Row="5" Grid.Column="2" FontWeight="SemiBold" Foreground="{StaticResource PrimaryColor}">
+                        <Run Text="{Binding ADomestic, StringFormat=F0}"/>
+                        <Run Text=" + "/>
+                        <Run Text="{Binding AFlushing, StringFormat=F0}"/>
+                                </TextBlock>
+                                <TextBlock Grid.Row="5" Grid.Column="3" Text="m³/day" FontWeight="SemiBold" Foreground="{StaticResource TextLightColor}" Margin="5,0,0,0"/>
+
+                                <!-- B-WING Header -->
+                                <Border Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="4" Background="{StaticResource PrimaryLightColor}" Padding="10,5" CornerRadius="3">
+                                    <TextBlock Text="B-WING" FontWeight="Bold" Foreground="{StaticResource PrimaryColor}"/>
+                                </Border>
+
+                                <TextBlock Grid.Row="9" Grid.Column="1" Text="Domestic" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBox Grid.Row="9" Grid.Column="2" Text="{Binding BDomestic}" Style="{StaticResource InputTextBoxStyle}"/>
+                                <TextBlock Grid.Row="9" Grid.Column="3" Text="m³/day" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                <TextBlock Grid.Row="11" Grid.Column="1" Text="Flushing" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBox Grid.Row="11" Grid.Column="2" Text="{Binding BFlushing}" Style="{StaticResource InputTextBoxStyle}"/>
+                                <TextBlock Grid.Row="11" Grid.Column="3" Text="m³/day" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+
+                                <TextBlock Grid.Row="13" Grid.Column="1" Text="Sub Total" FontWeight="SemiBold" Foreground="{StaticResource TextDarkColor}"/>
+                                <TextBlock Grid.Row="13" Grid.Column="2" FontWeight="SemiBold" Foreground="{StaticResource PrimaryColor}">
+                        <Run Text="{Binding BDomestic, StringFormat=F0}"/>
+                        <Run Text=" + "/>
+                        <Run Text="{Binding BFlushing, StringFormat=F0}"/>
+                                </TextBlock>
+                                <TextBlock Grid.Row="13" Grid.Column="3" Text="m³/day" FontWeight="SemiBold" Foreground="{StaticResource TextLightColor}" Margin="5,0,0,0"/>
+
+                                <!-- TOTALS Header -->
+                                <Border Grid.Row="15" Grid.Column="0" Grid.ColumnSpan="4" Background="{StaticResource GrayLightColor}" Padding="10,5" CornerRadius="3">
+                                    <TextBlock Text="TOTAL RESIDENTIAL" FontWeight="Bold" Foreground="{StaticResource TextDarkColor}"/>
+                                </Border>
+
+                                <TextBlock Grid.Row="17" Grid.Column="1" Text="Domestic:" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBlock Grid.Row="17" Grid.Column="2" Text="{Binding TotalDomestic}" Style="{StaticResource SuccessResultStyle}"/>
+
+                                <TextBlock Grid.Row="19" Grid.Column="1" Text="Flushing:" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBlock Grid.Row="19" Grid.Column="2" Text="{Binding TotalFlushing}" Style="{StaticResource SuccessResultStyle}"/>
+
+                                <TextBlock Grid.Row="21" Grid.Column="1" Text="Irrigation/Landscaping:" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBox Grid.Row="21" Grid.Column="2" Text="{Binding Irrigation}" Style="{StaticResource InputTextBoxStyle}"/>
+
+                                <TextBlock Grid.Row="23" Grid.Column="1" Text="Swimming Pool:" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBox Grid.Row="23" Grid.Column="2" Text="{Binding SwimmingPool}" Style="{StaticResource InputTextBoxStyle}"/>
+
+                                <TextBlock Grid.Row="25" Grid.Column="1" Text="STP Capacity (85%):" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBlock Grid.Row="25" Grid.Column="2" Text="{Binding STPCapacity}" Style="{StaticResource InfoResultStyle}"/>
+
+                                <TextBlock Grid.Row="27" Grid.Column="1" Text="Treated Water (90%):" Style="{StaticResource InputLabelStyle}"/>
+                                <TextBlock Grid.Row="27" Grid.Column="2" Text="{Binding TreatedWater}" Style="{StaticResource InfoResultStyle}"/>
+
+                                <Border Grid.Row="29" Grid.Column="0" Grid.ColumnSpan="4" Background="{StaticResource GrayLightColor}" Padding="10" CornerRadius="3">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Total Water Demand:" FontWeight="Bold" Foreground="{StaticResource TextDarkColor}"/>
+                                        <TextBlock Text="{Binding TotalWaterDemand}" Style="{StaticResource DangerResultStyle}" FontSize="16" Margin="15,0,0,0"/>
+                                        <TextBlock Text="m³/day" FontWeight="Bold" Foreground="{StaticResource TextLightColor}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- CALCULATE BUTTON -->
+                        <Button Content="Calculate Water Demand" 
+                    Command="{Binding CalculateWaterDemandCommand}"
+                    Style="{StaticResource AccentButtonStyle}"
+                    HorizontalAlignment="Left"
+                    Margin="0,0,0,20"/>
+
+                        <!-- SUMMARY SECTION -->
+                        <GroupBox Header="Water Demand Summary" Style="{StaticResource ModernGroupBoxStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Grid.Column="0">
+                                    <TextBlock Text="Total Domestic" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock Text="{Binding TotalDomestic}" Style="{StaticResource SuccessResultStyle}" FontSize="18"/>
+                                    <TextBlock Text="m³/day" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="1">
+                                    <TextBlock Text="Total Flushing" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock Text="{Binding TotalFlushing}" Style="{StaticResource WarningResultStyle}" FontSize="18"/>
+                                    <TextBlock Text="m³/day" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="2">
+                                    <TextBlock Text="Total Demand" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock Text="{Binding TotalWaterDemand}" Style="{StaticResource DangerResultStyle}" FontSize="20" FontWeight="Bold"/>
+                                    <TextBlock Text="m³/day" Foreground="{StaticResource TextLightColor}" FontSize="11"/>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+        </TabControl>
+
+        <!-- ACTION BUTTONS BAR AT BOTTOM -->
+        <Border Grid.Row="2" Background="White" Padding="20,15" BorderBrush="{StaticResource GrayLightColor}" BorderThickness="1,0,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Side: Back Button -->
+                <Button Grid.Column="0" 
+                        Content="← Back to Main" 
+                        Command="{Binding BackToMainCommand}" 
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        HorizontalAlignment="Left"
+                        Width="140"/>
+
+                <!-- Right Side: Excel Actions -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="📥 Load from Excel" 
+                            Command="{Binding LoadFromExcelCommand}" 
+                            Style="{StaticResource SuccessButtonStyle}"
+                            Margin="0,0,10,0"
+                            Width="150"/>
+                    <Button Content="💾 Save to Excel" 
+                            Command="{Binding SaveToExcelCommand}" 
+                            Style="{StaticResource AccentButtonStyle}"
+                            Width="140"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>
